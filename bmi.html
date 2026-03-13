@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Калькулятор ИМТ | Ирина — Путь в нутрициологию</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#eef4f2,#e9f0fb);
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.card{
+width:360px;
+background:white;
+padding:30px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.brand{
+font-size:13px;
+color:#777;
+margin-bottom:6px;
+}
+
+h1{
+margin-top:0;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:6px 0;
+border-radius:10px;
+border:1px solid #ddd;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#3fa37a;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#358d69;
+}
+
+.result{
+margin-top:16px;
+font-size:20px;
+font-weight:600;
+}
+
+.scale{
+margin-top:18px;
+position:relative;
+}
+
+.bar{
+height:14px;
+border-radius:10px;
+background:linear-gradient(
+to right,
+#4aa8ff 0%,
+#4aa8ff 25%,
+#4caf50 25%,
+#4caf50 50%,
+#ffc107 50%,
+#ffc107 75%,
+#e53935 75%,
+#e53935 100%
+);
+}
+
+.pointer{
+position:absolute;
+top:-6px;
+width:3px;
+height:26px;
+background:black;
+left:0%;
+}
+
+.labels{
+display:flex;
+justify-content:space-between;
+font-size:12px;
+margin-top:5px;
+color:#666;
+}
+
+.desc{
+margin-top:12px;
+font-size:14px;
+color:#555;
+}
+
+.note{
+margin-top:12px;
+font-size:12px;
+color:#777;
+}
+
+.tgbtn{
+display:inline-block;
+margin-top:18px;
+padding:10px 16px;
+background:#2AABEE;
+color:white;
+border-radius:10px;
+text-decoration:none;
+font-size:14px;
+}
+
+.tgbtn:hover{
+background:#229ED9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="brand">
+Ирина | Путь в нутрициологию
+</div>
+
+<h1>Калькулятор ИМТ</h1>
+
+<input id="height" placeholder="Рост (см)">
+<input id="weight" placeholder="Вес (кг)">
+
+<button onclick="calcBMI()">Рассчитать</button>
+
+<div class="result" id="result"></div>
+
+<div class="scale">
+
+<div class="bar"></div>
+<div class="pointer" id="pointer"></div>
+
+<div class="labels">
+<span>18.5</span>
+<span>25</span>
+<span>30</span>
+<span>40</span>
+</div>
+
+</div>
+
+<div class="desc">
+18.5–24.9 — норма<br>
+25–29.9 — избыточный вес<br>
+30+ — ожирение
+</div>
+
+<div class="note">
+ИМТ — ориентировочный показатель и не учитывает возраст,
+пол и соотношение мышечной и жировой массы.
+</div>
+
+<a href="https://t.me/arbatirinka_nutrition" target="_blank" class="tgbtn">
+Вернуться в канал
+</a>
+
+</div>
+
+<script>
+
+function calcBMI(){
+
+let h=document.getElementById("height").value/100
+let w=document.getElementById("weight").value
+
+if(!h || !w){
+document.getElementById("result").innerHTML="Введите рост и вес"
+return
+}
+
+let bmi=(w/(h*h)).toFixed(1)
+
+let text=""
+
+if(bmi<18.5) text="Недостаточный вес"
+else if(bmi<25) text="Норма"
+else if(bmi<30) text="Избыточный вес"
+else text="Ожирение"
+
+document.getElementById("result").innerHTML=
+"Ваш ИМТ: "+bmi+"<br>"+text
+
+let pos=(bmi/40)*100
+if(pos>100) pos=100
+
+document.getElementById("pointer").style.left=pos+"%"
+
+}
+
+</script>
+
+</body>
+</html>
